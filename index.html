@@ -100,7 +100,7 @@ button:disabled{opacity:.6}
 </div>
 </div>
 <script>
-let SHEET_URL = "https://script.google.com/macros/s/AKfycbx3gE2lZx8FjI0oeYx_wYHbDxCZ-MMvMgLwOXJN85ZFskx17w_VKrulTXp8EuiWQLLg/exec";
+let SHEET_URL = "https://script.google.com/macros/s/AKfycbzn77dimxLPNK5EC1xm5VECcjKlps9sF9rN0lw_OEjeHUWzCKWODYI_V0Syu-9NSWfw/exec";
 let PASS_GURU = "piket123";
 const FONNTE_TOKEN = "ctahVXGDAHmnDoQzjayf";
 const NO_TUJUAN = {
@@ -168,8 +168,9 @@ async function loadDariSheet(){
   if(!SHEET_URL || SHEET_URL.indexOf('http')!=0){ alert('Link Spreadsheet belum diisi!'); return; }
   st.innerText = '⏳ Lagi Sync... tunggu sebentar...';
   try{
-    let res = await fetch(SHEET_URL);
-    let j = await res.json();
+    let res = await fetch(SHEET_URL + "?t=" + Date.now());
+    let txt = await res.text();
+    let j = JSON.parse(txt);
     if(!Array.isArray(j)) throw new Error('Format salah');
     data = j.reverse();
     localStorage.setItem('izin',JSON.stringify(data));
