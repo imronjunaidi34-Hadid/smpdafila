@@ -8,7 +8,7 @@
 body{font-family:Arial,sans-serif;background:#f0f2f5;margin:0;padding:12px}
 .card{background:white;border-radius:16px;padding:16px;max-width:480px;margin:auto;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .logo-wrap{text-align:center;margin-bottom:5px}
-.logo-wrap img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #5b2c8a;background:#fff}
+.logo-wrap img{width:150px;height:auto;object-fit:contain;background:transparent}
 h2{text-align:center;color:#5b2c8a;margin:5px 0;font-size:20px}
 p.sub{text-align:center;color:#666;font-size:13px;margin:0 0 14px}
 .tabs{display:flex;gap:6px;margin-bottom:14px}
@@ -51,51 +51,31 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <div class="card">
-<div class="logo-wrap">
-<img src="logo.png" onerror="this.style.display='none'" alt="Logo SMP">
-</div>
+<div class="logo-wrap"><img src="logo.png" alt="Logo SMP Darul Fikar Al Latifi"></div>
 <h2>SMP DARUL FIKAR AL LATIFI</h2>
-<p class="sub">Aplikasi Perizinan Siswa Online - Terhubung Spreadsheet + WA Otomatis</p>
+<p class="sub">Aplikasi Perizinan Siswa Online - Spreadsheet + WA Otomatis</p>
 <div id="notifGuruGlobal" class="notif-box">🔔 <b id="teksNotifGuru"></b></div>
 <div class="tabs">
 <button id="tabSiswa" class="on" onclick="pindah('siswa')">SISWA</button>
 <button id="tabWali" onclick="pindah('wali')">WALI MURID</button>
 <button id="tabGuru" onclick="pindah('guru')">GURU <span id="badgeGuru" class="notif-dot">0</span></button>
 </div>
-
 <div id="halSiswa">
 <div class="syarat"><b>⚠️ SYARAT & KETENTUAN PERIZINAN</b><br>1. <b>Izin Sakit</b> Wajib Foto Bukti / Surat Dokter. >2 Hari Wajib Surat Dokter.<br>2. <b>Izin Keluarga</b> Wajib Surat Orang Tua / Undangan.<br>3. <b>Waktu:</b> Pengajuan maksimal pukul <b>07.00 WIB</b>.<br>4. <b>Tanpa Keterangan</b> dicatat sebagai <b>ALPA</b>.<br>5. <b>Izin Palsu:</b> Orang Tua akan dipanggil ke sekolah.</div>
 <label>Nama Siswa</label><input id="nama" placeholder="Contoh: Ahmad Fauzi">
-<label>Kelas</label>
-<select id="kelas">
-<option value="" disabled selected>-- Pilih Kelas --</option>
-<option>7A</option><option>7B</option><option>8</option><option>9</option>
-</select>
-<label>Jenis Izin</label>
-<select id="jenis">
-<option value="" disabled selected>-- Pilih Jenis Izin --</option>
-<option>Sakit</option><option>Keluarga / Acara</option><option>Keperluan Mendesak</option><option>Terlambat</option>
-</select>
-<label>Nama Guru Tujuan</label>
-<select id="guru">
-<option value="" disabled selected>-- Pilih Guru Tujuan --</option>
-<option>Widi Utomo, S.Pd (Kesiswaan)</option>
-<option>Adi Sasmito, S.Pd (Wali Kelas 9)</option>
-<option>Dewi Masyithoh, S.Pd (Wali Kelas 8)</option>
-<option>Khoiru Rotim, S.Pd (Wali Kelas 7A)</option>
-<option>Indah Dwi Handayani (Wali Kelas 7B)</option>
-</select>
+<label>Kelas</label><select id="kelas"><option value="" disabled selected>-- Pilih Kelas --</option><option>7A</option><option>7B</option><option>8</option><option>9</option></select>
+<label>Jenis Izin</label><select id="jenis"><option value="" disabled selected>-- Pilih Jenis Izin --</option><option>Sakit</option><option>Keluarga / Acara</option><option>Keperluan Mendesak</option><option>Terlambat</option></select>
+<label>Nama Guru Tujuan</label><select id="guru"><option value="" disabled selected>-- Pilih Guru Tujuan --</option><option>Widi Utomo, S.Pd (Kesiswaan)</option><option>Adi Sasmito, S.Pd (Wali Kelas 9)</option><option>Dewi Masyithoh, S.Pd (Wali Kelas 8)</option><option>Khoiru Rotim, S.Pd (Wali Kelas 7A)</option><option>Indah Dwi Handayani (Wali Kelas 7B)</option></select>
 <label>Alasan Izin</label><textarea id="alasan" rows="3" placeholder="Tulis alasan lengkap..."></textarea>
 <label>Foto Bukti / Selfie (Wajib)</label><input type="file" id="foto" accept="image/*" onchange="cekLengkap()">
 <div id="warnFoto" class="warn">Wajib upload foto bukti dulu!</div>
 <img id="preview" style="width:100%;border-radius:10px;margin-top:8px;display:none">
 <label>Nama Orang Tua / Wali</label><input id="ortu" placeholder="Nama Ayah / Ibu">
-<label>No WA Orang Tua (Kanggo Notif WA Otomatis)</label><input id="noOrtu" placeholder="Contoh: 628123456789">
+<label>No WA Orang Tua</label><input id="noOrtu" placeholder="Contoh: 628123456789">
 <div class="checkbox"><input type="checkbox" id="setuju" onchange="cekLengkap()"><span>Saya, Siswa dan Orang Tua, <b>Sudah Membaca dan Menyetujui Syarat Perizinan di Atas</b>.</span></div>
 <button id="btnKirim" onclick="kirim()">KIRIM IZIN - LENGKAPI DULU</button>
 <div id="hasil"></div>
 </div>
-
 <div id="halWali" style="display:none">
 <div class="info-ortu"><b>UNTUK WALI MURID</b><br>Ketik Nama Anak untuk cek status izin.</div>
 <div id="notifWali" class="notif-box"></div>
@@ -103,7 +83,6 @@ button:disabled{opacity:.6}
 <button onclick="cariWali()" style="background:#1a73e8;color:white">CEK STATUS IZIN ANAK</button>
 <div id="hasilWali" style="margin-top:14px"></div>
 </div>
-
 <div id="halGuru" style="display:none">
 <div id="loginGuru" class="lock"><h3>Khusus Guru & Kepala Sekolah</h3><p style="font-size:13px">Masukkan Password untuk masuk.</p><input type="password" id="passGuru" placeholder="Password Guru"><button onclick="loginGuru()" style="background:#5b2c8a;color:white">MASUK</button></div>
 <div id="isiGuru" style="display:none">
@@ -113,15 +92,15 @@ button:disabled{opacity:.6}
 <button onclick="downloadRekap()" style="background:#1a9e4b;color:white">⬇ DOWNLOAD REKAP EXCEL (CSV)</button>
 <button onclick="downloadWord()" style="background:#1a73e8;color:white">⬇ DOWNLOAD REKAP WORD (.doc)</button>
 <button onclick="loadDariSheet()" style="background:#ff9800;color:white">🔄 SYNC DARI SPREADSHEET</button>
+<div id="statusSync" style="font-size:12px;color:#666;text-align:center;margin-top:6px"></div>
 <h3 style="margin-top:18px">📋 Riwayat & Daftar Izin Masuk</h3>
 <div id="listIzin"></div>
 <button onclick="keluarGuru()" style="background:#eee;color:#333">KELUAR</button>
 </div>
 </div>
 </div>
-
 <script>
-let SHEET_URL = "GANTI_LINK_APPS_SCRIPT_ANDA";
+let SHEET_URL = "https://script.google.com/macros/s/AKfycbx3gE2lZx8FjI0oeYx_wYHbDxCZ-MMvMgLwOXJN85ZFskx17w_VKrulTXp8EuiWQLLg/exec";
 let PASS_GURU = "piket123";
 const FONNTE_TOKEN = "ctahVXGDAHmnDoQzjayf";
 const NO_TUJUAN = {
@@ -163,19 +142,13 @@ function cekLengkap(){
 }
 async function kirimWA(target, pesan){
   if(!target) return;
-  try{
-    await fetch('https://api.fonnte.com/send', {
-      method:'POST',
-      headers:{'Authorization': FONNTE_TOKEN},
-      body: new URLSearchParams({target: target, message: pesan})
-    });
-  }catch(e){ console.log('WA gagal'); }
+  try{ await fetch('https://api.fonnte.com/send', {method:'POST', headers:{'Authorization': FONNTE_TOKEN}, body: new URLSearchParams({target: target, message: pesan})}); }catch(e){ console.log('WA gagal'); }
 }
 async function kirim(){
   if(document.getElementById('foto').files.length==0){ alert('TIDAK BISA KIRIM! Wajib upload Foto Bukti dulu!'); return; }
   if(!document.getElementById('setuju').checked){ alert('Harap centang persetujuan Syarat dulu!'); return; }
-  let nama=document.getElementById('nama').value; let kelas=document.getElementById('kelas').value; let jenis=document.getElementById('jenis').value; let guru=document.getElementById('guru').value; let alasan=document.getElementById('alasan').value; let ortu=document.getElementById('ortu').value; let noOrtu=document.getElementById('noOrtu').value;
-  if(!nama||!kelas||!jenis||!guru||!alasan||!ortu){ alert('Wajib diisi kabeh! Pilih Kelas, Jenis Izin, Guru Tujuan dulu, Pak!'); return; }
+  let nama=document.getElementById('nama').value.trim(); let kelas=document.getElementById('kelas').value; let jenis=document.getElementById('jenis').value; let guru=document.getElementById('guru').value; let alasan=document.getElementById('alasan').value.trim(); let ortu=document.getElementById('ortu').value.trim(); let noOrtu=document.getElementById('noOrtu').value.trim();
+  if(!nama||!kelas||!jenis||!guru||!alasan||!ortu){ alert('Wajib diisi kabeh! Pilih Kelas, Jenis Izin, Guru Tujuan dulu!'); return; }
   let item={nama,kelas,jenis,guru,alasan,ortu,noOrtu,foto:fotoBase64,waktu:new Date().toLocaleString('id-ID'),status:'MENUNGGU',ortuSetuju:'Belum Dikonfirmasi'};
   data.unshift(item); localStorage.setItem('izin',JSON.stringify(data));
   if(SHEET_URL && SHEET_URL.indexOf('http')==0){
@@ -188,11 +161,25 @@ async function kirim(){
   let btn=document.getElementById('btnKirim'); btn.classList.add('sudah-kirim'); btn.classList.remove('active'); btn.innerText='SUDAH TERKIRIM ✓'; btn.disabled=true;
   setTimeout(()=>{ btn.disabled=false; btn.classList.remove('sudah-kirim'); btn.innerText='KIRIM IZIN - LENGKAPI DULU'; }, 3000);
   document.getElementById('nama').value=''; document.getElementById('kelas').selectedIndex=0; document.getElementById('jenis').selectedIndex=0; document.getElementById('guru').selectedIndex=0; document.getElementById('alasan').value=''; document.getElementById('ortu').value=''; document.getElementById('noOrtu').value=''; document.getElementById('foto').value=''; document.getElementById('setuju').checked=false; document.getElementById('preview').style.display='none'; fotoBase64=""; cekLengkap();
-  updateBadge(); alert('NOTIF UNTUK GURU: Izin baru dari '+nama+' untuk '+guru+' sudah masuk & WA terkirim!');
+  updateBadge(); alert('Izin baru dari '+nama+' untuk '+guru+' sudah masuk & WA terkirim!');
 }
-function loadDariSheet(){
-  if(!SHEET_URL || SHEET_URL.indexOf('http')!=0){ alert('Link Spreadsheet belum diisi! Isi SHEET_URL dulu di kode.'); return; }
-  fetch(SHEET_URL).then(r=>r.json()).then(j=>{ data=j.reverse(); localStorage.setItem('izin',JSON.stringify(data)); tampil(); alert('Berhasil Sync dari Spreadsheet! Total: '+data.length); }).catch(e=>alert('Gagal Sync. Cek link Apps Script.'));
+async function loadDariSheet(){
+  let st = document.getElementById('statusSync');
+  if(!SHEET_URL || SHEET_URL.indexOf('http')!=0){ alert('Link Spreadsheet belum diisi!'); return; }
+  st.innerText = '⏳ Lagi Sync... tunggu sebentar...';
+  try{
+    let res = await fetch(SHEET_URL);
+    let j = await res.json();
+    if(!Array.isArray(j)) throw new Error('Format salah');
+    data = j.reverse();
+    localStorage.setItem('izin',JSON.stringify(data));
+    tampil();
+    st.innerText = '✅ Sync berhasil! Total: '+data.length+' data dari Spreadsheet. Terakhir: '+new Date().toLocaleTimeString('id-ID');
+    alert('Berhasil Sync dari Spreadsheet! Total: '+data.length);
+  }catch(e){
+    st.innerText = '❌ Gagal Sync. Cek link Apps Script & pastikan Deploy = Anyone.';
+    alert('Gagal Sync. Cek link Apps Script.');
+  }
 }
 function loginGuru(){ if(document.getElementById('passGuru').value===PASS_GURU){ document.getElementById('loginGuru').style.display='none'; document.getElementById('isiGuru').style.display='block'; tampil(); } else { alert('Password Salah!'); } }
 function keluarGuru(){ document.getElementById('loginGuru').style.display='block'; document.getElementById('isiGuru').style.display='none'; document.getElementById('passGuru').value=''; }
